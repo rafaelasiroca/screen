@@ -1,20 +1,29 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StatusBar } from "expo-status-bar";
+import { Button, StyleSheet, Text, TextInput, View } from "react-native";
+import Scrollable from "./screen_wrappers/scrollable";
+import Fullscreen from "./screen_wrappers/fullscreen";
+
 
 export default function App() {
-  return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
+   return (
+    <Scrollable>
+       {Array.from({ length: 100 }).map((_, index) => (
+         <Text key={index}>Scrollable Content {index}</Text>
+       ))}
+     </Scrollable>
+   );
+
+return(
+  <Fullscreen center >
+    <Text>Login aqui</Text>
+    <TextInput placeholder="email@example.com" />
+    <TextInput secureTextEntry />
+    <Button title="login"/>
+    
+  
+  </Fullscreen>
+
+);
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+
